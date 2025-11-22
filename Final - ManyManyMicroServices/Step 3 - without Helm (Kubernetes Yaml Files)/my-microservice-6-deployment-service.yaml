@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-microservice-6
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-microservice-6
+  template:
+    metadata:
+      labels:
+        app: my-microservice-6
+    spec:
+      containers:
+      - name: my-microservice-6
+        image: my_microservice_6:1.0
+        env:
+        - name: MY_KAFKA_BOOTSTRAP_HOSTNAME
+          value: kafka
+        - name: MY_KAFKA_BOOTSTRAP_PORT
+          value: "9092"
+        - name: MICROSERVICE_8_HOSTNAME
+          value: my-microservice-8
+        - name: MICROSERVICE_8_FLASK_PORT
+          value: "5000"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-microservice-6
+spec:
+  type: LoadBalancer
+  selector:
+    app: my-microservice-6
+  ports:
+  - protocol: TCP
+    port: 5001
+    targetPort: 5001
+

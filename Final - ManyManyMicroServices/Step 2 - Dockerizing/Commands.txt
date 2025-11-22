@@ -1,0 +1,19 @@
+1. If you want to run it on docker (without kubernetes), Make sure mongodb and kafka is running:
+
+For mongodb:
+docker run --network kafka-hackermoon_default --name mongodb -p 27017:27017 -d mongo:4.4
+
+For kafka (using yml file):
+docker-compose up -d
+
+
+2. Run all microservices (please run microservice 8 first):
+docker run --network kafka-hackermoon_default --name my_microservice_0 -d my_microservice_0:1.0
+docker run --network kafka-hackermoon_default --name my_microservice_1 -d my_microservice_1:1.0
+docker run --network kafka-hackermoon_default --name my_microservice_2 -d my_microservice_2:1.0
+docker run --network kafka-hackermoon_default --name my_microservice_3 -d my_microservice_3:1.0
+docker run --network kafka-hackermoon_default --name my_microservice_4 -d my_microservice_4:1.0
+docker run --network kafka-hackermoon_default --name my_microservice_5 -d my_microservice_5:1.0
+docker run --network kafka-hackermoon_default --name my_microservice_6 -p 5001:5001 -d my_microservice_6:1.0
+docker run --network kafka-hackermoon_default --name my_microservice_8 -d my_microservice_8:1.0
+

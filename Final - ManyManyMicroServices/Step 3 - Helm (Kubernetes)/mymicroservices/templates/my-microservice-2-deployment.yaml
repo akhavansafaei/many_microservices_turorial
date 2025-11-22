@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-microservice-2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-microservice-2
+  template:
+    metadata:
+      labels:
+        app: my-microservice-2
+    spec:
+      containers:
+      - name: my-microservice-2
+        image: my_microservice_2:1.0
+        env:
+        - name: MY_KAFKA_BOOTSTRAP_HOSTNAME
+          value: kafka
+        - name: MY_KAFKA_BOOTSTRAP_PORT
+          value: "9092"

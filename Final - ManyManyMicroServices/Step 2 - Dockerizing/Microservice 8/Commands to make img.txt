@@ -1,0 +1,2 @@
+docker pull mongo:4.4
+docker build -t my_microservice_8:1.0 .

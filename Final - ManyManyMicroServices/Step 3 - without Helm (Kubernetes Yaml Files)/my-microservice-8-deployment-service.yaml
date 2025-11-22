@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-microservice-8
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-microservice-8
+  template:
+    metadata:
+      labels:
+        app: my-microservice-8
+    spec:
+      containers:
+      - name: my-microservice-8
+        image: my_microservice_8:1.0
+        env:
+        - name: MY_KAFKA_BOOTSTRAP_HOSTNAME
+          value: kafka
+        - name: MY_KAFKA_BOOTSTRAP_PORT
+          value: "9092"
+        - name: MY_MONGO_HOSTNAME
+          value: mongodb
+        - name: MY_MONGO_PORT
+          value: "27017"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-microservice-8
+spec:
+  type: LoadBalancer
+  selector:
+    app: my-microservice-8
+  ports:
+  - protocol: TCP
+    port: 5000
+    targetPort: 5000

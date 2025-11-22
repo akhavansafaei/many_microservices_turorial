@@ -1,0 +1,8 @@
+dash==2.14.2
+dash_core_components==2.0.0
+dash_html_components==2.0.0
+Flask==2.3.2
+kafka_python==2.0.2
+numpy==1.24.3
+plotly==5.18.0
+Requests==2.31.0

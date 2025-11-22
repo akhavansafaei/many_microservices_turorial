@@ -1,0 +1,1 @@
+docker build -t my_microservice_2:1.0 .

@@ -1,0 +1,4 @@
+kafka_python==2.0.2
+numpy==1.24.3
+psutil==5.9.5
+Requests==2.31.0

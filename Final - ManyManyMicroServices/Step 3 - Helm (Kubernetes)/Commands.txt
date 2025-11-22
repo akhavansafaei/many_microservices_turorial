@@ -1,0 +1,11 @@
+helm package mymicroservices
+helm install mymicroservices mymicroservices-0.1.0.tgz
+
+Status:
+helm status mymicroservices
+Upgrade:
+helm upgrade mymicroservices mymicroservices-0.1.1.tgz
+uninstall:
+helm uninstall mymicroservices
+
+
